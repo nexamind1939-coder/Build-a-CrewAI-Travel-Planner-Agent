@@ -4,13 +4,58 @@ A first CrewAI agent. You type in a city, and a **Travel Planner** agent suggest
 
 The script creates one `Agent` (with a role, goal and backstory), gives it one `Task`, puts both into a `Crew`, runs it with `crew.kickoff()` and prints the result.
 
-## Example
+## Sample outputs
 
+Real runs with `openai/gpt-4o-mini`. The model picks its own wording each time, so your results may differ slightly.
+
+**Jaipur**
 ```
 Which city? Jaipur
-1. Amber Fort - hilltop fort with mirrored halls, go early
-2. Hawa Mahal - the pink facade, best in morning light
-3. City Palace - royal courtyards and a textile museum
+1. Hawa Mahal - iconic palace with stunning windows, visit at sunrise for fewer crowds.
+2. City Palace - beautiful complex showcasing royal history, plan at least two hours to explore.
+3. Jantar Mantar - impressive astronomical observatory, best visited in the morning for cooler temperatures.
+```
+
+**Tokyo**
+```
+Which city? Tokyo
+1. Shibuya Crossing - iconic busy intersection, visit at night for vibrant atmosphere.
+2. Senso-ji Temple - historic temple with stunning architecture, go early to avoid crowds.
+3. Tokyo Tower - symbol of Tokyo with great views, visit before sunset for the best photos.
+```
+
+**Paris**
+```
+Which city? Paris
+1. Eiffel Tower - iconic iron lattice structure, visit at sunset for stunning views.
+2. Louvre Museum - world-famous art museum, buy tickets online to skip the line.
+3. Notre-Dame Cathedral - historic gothic cathedral, best appreciated in the morning light.
+```
+
+**Bangalore**
+```
+Which city? Bangalore
+1. Bangalore Palace - stunning architecture and royal history, visit on a weekday for fewer crowds.
+2. Lalbagh Botanical Garden - beautiful gardens and diverse flora, best visited early morning for tranquility.
+3. Vidhana Soudha - impressive legislative building, capture great photos in the late afternoon light.
+```
+
+### What `verbose=True` shows
+
+Before the final list, the agent logs its run to the terminal:
+
+```
+┌───────────────────────────── 🤖 Agent Started ──────────────────────────────┐
+│  Agent: Local Travel Planner                                                │
+│  Task: Suggest exactly 3 places to visit in Bangalore. Choose well-known,   │
+│  distinct places that a first-time visitor to Bangalore should see. For     │
+│  each place, give a short description and one practical tip.                │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌─────────────────────────── ✅ Agent Final Answer ───────────────────────────┐
+│  Agent: Local Travel Planner                                                │
+│  Final Answer:                                                              │
+│  1. Lalbagh Botanical Garden - stunning gardens and glass house, ...        │
+└─────────────────────────────────────────────────────────────────────────────┘
 ```
 
 ## How it works
@@ -44,7 +89,14 @@ venv\Scripts\Activate.ps1
 pip install -r requirements.txt
 ```
 
-Set your API key and model as environment variables:
+Set your API key and model. The easiest way is a `.env` file in the project folder, which CrewAI loads automatically (it is gitignored):
+
+```
+OPENAI_API_KEY=your-key
+MODEL=openai/gpt-4o-mini
+```
+
+Or set them as environment variables in your terminal:
 
 ```bash
 # macOS / Linux
